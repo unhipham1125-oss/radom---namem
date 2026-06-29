@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Random Tên</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:30px;
+    background:#f5f5f5;
+}
+textarea{
+    width:90%;
+    height:120px;
+}
+button{
+    padding:12px 20px;
+    font-size:18px;
+    margin-top:15px;
+}
+#result{
+    font-size:30px;
+    font-weight:bold;
+    color:#ff4d6d;
+    margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<h2>🎲 Random Tên</h2>
+
+<p>Nhập 4 tên muốn ra đầu tiên (mỗi dòng 1 tên):</p>
+<textarea id="fixed">Vinh</textarea>
+<textarea id="fixed">Lực</textarea>
+<textarea id="fixed">Nhi</textarea>
+<textarea id="fixed">Vũ</textarea>
+
+<p>Nhập các tên còn lại:</p>
+<textarea id="random">Cường</textarea>
+<textarea id="random">Văn</textarea>
+<textarea id="random">Quy</textarea>
+<textarea id="random">Kha</textarea>
+<textarea id="random">Phúc</textarea>
+<br>
+<button onclick="pick()">Quay</button>
+
+<div id="result">---</div>
+
+<script>
+let first=[];
+let remain=[];
+
+function shuffle(array){
+    for(let i=array.length-1;i>0;i--){
+        let j=Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]];
+    }
+}
+
+function pick(){
+
+    if(first.length===0 && remain.length===0){
+        first=document.getElementById("fixed").value
+        .split("\n").map(x=>x.trim()).filter(x=>x);
+
+        remain=document.getElementById("random").value
+        .split("\n").map(x=>x.trim()).filter(x=>x);
+
+        shuffle(remain);
+    }
+
+    let name="";
+
+    if(first.length>0){
+        name=first.shift();
+    }else if(remain.length>0){
+        name=remain.shift();
+    }else{
+        name="Hết tên!";
+    }
+
+    document.getElementById("result").innerText=name;
+}
+</script>
+
+</body>
+</html>
